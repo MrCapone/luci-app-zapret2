@@ -32,25 +32,25 @@ function tr(en, ru) {
 	return USE_RUSSIAN ? ru : en;
 }
 
-if (!window.__zapret2PanelStylesInjected) {
-	window.__zapret2PanelStylesInjected = true;
+if (!window.__zapretPanelStylesInjected) {
+	window.__zapretPanelStylesInjected = true;
 	document.head.append(E('style', { 'type': 'text/css' }, `
-		.z2-page {
+		.z1-page {
 			display: flex;
 			flex-direction: column;
 			gap: 16px;
 		}
-		.z2-muted {
+		.z1-muted {
 			opacity: .82;
 		}
-		.z2-status-strip {
+		.z1-status-strip {
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
 			gap: 12px;
 			flex-wrap: wrap;
 		}
-		.z2-badge {
+		.z1-badge {
 			display: inline-flex;
 			align-items: center;
 			gap: 8px;
@@ -61,7 +61,7 @@ if (!window.__zapret2PanelStylesInjected) {
 			line-height: 1;
 			letter-spacing: .01em;
 		}
-		.z2-badge::before {
+		.z1-badge::before {
 			content: '';
 			width: 8px;
 			height: 8px;
@@ -69,67 +69,67 @@ if (!window.__zapret2PanelStylesInjected) {
 			background: currentColor;
 			opacity: .9;
 		}
-		.z2-running {
+		.z1-running {
 			background: rgba(46, 162, 86, .14);
 			color: #2ea256;
 		}
-		.z2-stopped {
+		.z1-stopped {
 			background: rgba(138, 138, 138, .15);
 			color: #9aa0a6;
 		}
-		.z2-disabled {
+		.z1-disabled {
 			background: rgba(117, 117, 117, .16);
 			color: #8d96a0;
 		}
-		.z2-error {
+		.z1-error {
 			background: rgba(255, 78, 84, .14);
 			color: #ff4e54;
 		}
-		.z2-grid {
+		.z1-grid {
 			display: grid;
 			grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 			gap: 12px;
 		}
-		.z2-card {
+		.z1-card {
 			border: 1px solid var(--border-color-medium, rgba(255,255,255,.08));
 			border-radius: 14px;
 			padding: 14px 16px;
 			background: var(--app-body-bg, rgba(255,255,255,.02));
 			box-shadow: 0 2px 12px rgba(0,0,0,.06);
 		}
-		.z2-card-label {
+		.z1-card-label {
 			font-size: 12px;
 			text-transform: uppercase;
 			letter-spacing: .06em;
 			opacity: .72;
 			margin-bottom: 8px;
 		}
-		.z2-card-value {
+		.z1-card-value {
 			font-size: 15px;
 			font-weight: 600;
 			word-break: break-word;
 		}
-		.z2-page .cbi-section {
+		.z1-page .cbi-section {
 			margin: 0 0 16px 0;
 			padding: 16px 18px;
 		}
-		.z2-page .cbi-section:last-child {
+		.z1-page .cbi-section:last-child {
 			margin-bottom: 0;
 		}
-		.z2-page .cbi-section-node {
+		.z1-page .cbi-section-node {
 			padding: 0;
 		}
-		.z2-actions {
+		.z1-actions {
 			display: grid;
 			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 			gap: 10px;
 			align-items: stretch;
 			margin: 10px 0 12px 0;
 		}
-		.z2-page .cbi-section-node.z2-actions {
+		.z1-page .cbi-section-node.z1-actions {
 			padding: 4px 0;
 		}
-		.z2-actions .btn {
+		.z1-actions .btn {
 			display: inline-flex !important;
 			align-items: center;
 			justify-content: center;
@@ -142,7 +142,7 @@ if (!window.__zapret2PanelStylesInjected) {
 			white-space: normal;
 			line-height: 1.25;
 		}
-		.z2-section-header {
+		.z1-section-header {
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
@@ -150,20 +150,20 @@ if (!window.__zapret2PanelStylesInjected) {
 			flex-wrap: wrap;
 			margin-bottom: 14px;
 		}
-		.z2-section-title {
+		.z1-section-title {
 			font-size: 15px;
 			font-weight: 700;
 			margin-bottom: 4px;
 		}
-		.z2-section-tools {
+		.z1-section-tools {
 			display: flex;
 			gap: 8px;
 			flex-wrap: wrap;
 		}
-		.z2-section-tools .btn {
+		.z1-section-tools .btn {
 			margin: 0 !important;
 		}
-		.z2-textarea {
+		.z1-textarea {
 			width: 100%;
 			box-sizing: border-box;
 			min-height: 220px;
@@ -173,16 +173,16 @@ if (!window.__zapret2PanelStylesInjected) {
 			border-radius: 12px;
 			padding: 12px 13px;
 		}
-		.z2-textarea.z2-compact {
+		.z1-textarea.z1-compact {
 			min-height: 180px;
 		}
-		.z2-note {
+		.z1-note {
 			font-size: 12px;
 			opacity: .72;
 			margin-top: 8px;
 			line-height: 1.45;
 		}
-		.z2-section + .z2-section {
+		.z1-section + .z1-section {
 			margin-top: 4px;
 		}
 	`));
@@ -264,7 +264,7 @@ function copyText(text, label) {
 }
 
 function getServiceInfo(serviceData) {
-	var svc = serviceData && serviceData.zapret2 ? serviceData.zapret2 : null;
+	var svc = serviceData && serviceData.zapret ? serviceData.zapret : null;
 	var instances = svc && svc.instances ? Object.keys(svc.instances).map(function(key) { return svc.instances[key]; }) : [];
 	var running = instances.filter(function(instance) { return !!instance.running; });
 	var first = running[0] || instances[0] || null;
@@ -283,29 +283,29 @@ function getServiceInfo(serviceData) {
 
 function getStateInfo(enabled, serviceInfo) {
 	if (serviceInfo.running) {
-		return { label: tr('Running', 'Работает'), className: 'z2-running' };
+		return { label: tr('Running', 'Работает'), className: 'z1-running' };
 	}
 	if (!enabled) {
-		return { label: tr('Disabled', 'Выключен'), className: 'z2-disabled' };
+		return { label: tr('Disabled', 'Выключен'), className: 'z1-disabled' };
 	}
-	return { label: tr('Stopped', 'Остановлен'), className: 'z2-stopped' };
+	return { label: tr('Stopped', 'Остановлен'), className: 'z1-stopped' };
 }
 
 function makeMetaCard(label, valueNode) {
-	return E('div', { 'class': 'z2-card' }, [
-		E('div', { 'class': 'z2-card-label' }, label),
-		E('div', { 'class': 'z2-card-value' }, [ valueNode ])
+	return E('div', { 'class': 'z1-card' }, [
+		E('div', { 'class': 'z1-card-label' }, label),
+		E('div', { 'class': 'z1-card-value' }, [ valueNode ])
 	]);
 }
 
 function makeTextSection(title, subtitle, textareaNode, copyLabel, self) {
 	return E('div', { 'class': 'cbi-section' }, [
-		E('div', { 'class': 'z2-section-header' }, [
+		E('div', { 'class': 'z1-section-header' }, [
 			E('div', {}, [
-				E('div', { 'class': 'z2-section-title' }, title),
-				subtitle ? E('div', { 'class': 'z2-note' }, subtitle) : ''
+				E('div', { 'class': 'z1-section-title' }, title),
+				subtitle ? E('div', { 'class': 'z1-note' }, subtitle) : ''
 			]),
-			E('div', { 'class': 'z2-section-tools' }, [
+			E('div', { 'class': 'z1-section-tools' }, [
 				E('button', {
 					'class': 'btn',
 					'click': ui.createHandlerFn(self, function() {
@@ -325,11 +325,11 @@ return view.extend({
 
 	fetchData: function() {
 		return Promise.all([
-			callInitList('zapret2'),
-			callServiceList('zapret2', 1),
-			fs.read('/opt/zapret2/config').catch(function() { return ''; }),
-			safeExec('/etc/init.d/zapret2', [ 'list_table' ]),
-			safeExec('/opt/zapret2/nfq2/nfqws2', [ '--version' ])
+			callInitList('zapret'),
+			callServiceList('zapret', 1),
+			fs.read('/opt/zapret/config').catch(function() { return ''; }),
+			safeExec('/etc/init.d/zapret', [ 'list_table' ]),
+			safeExec('/opt/zapret/nfq/nfqws', [ '--version' ])
 		]);
 	},
 
@@ -338,7 +338,7 @@ return view.extend({
 		if (ev && ev.currentTarget)
 			ev.currentTarget.blur();
 
-		return callInitAction('zapret2', action).then(function(success) {
+		return callInitAction('zapret', action).then(function(success) {
 			if (!success)
 				throw new Error('Command failed');
 
@@ -363,14 +363,14 @@ return view.extend({
 		var listTable = data[3] || { code: -1, stdout: '', stderr: '' };
 		var versionRes = data[4] || { code: -1, stdout: '', stderr: '' };
 
-		var enabled = !!(initList.zapret2 && initList.zapret2.enabled);
+		var enabled = !!(initList.zapret && initList.zapret.enabled);
 		var info = getServiceInfo(serviceList);
 		var state = getStateInfo(enabled, info);
 		var versionText = trimText(versionRes.stdout || versionRes.stderr || tr('Unknown', 'Неизвестно'));
 		var rulesText = trimText(listTable.stdout || listTable.stderr || tr('No queue rules output', 'Нет вывода queue rules'));
 
 		this.statusBadge.textContent = state.label;
-		this.statusBadge.className = 'z2-badge ' + state.className;
+		this.statusBadge.className = 'z1-badge ' + state.className;
 		this.autorunValue.textContent = enabled ? tr('Enabled', 'Включён') : tr('Disabled', 'Выключен');
 		this.instancesValue.textContent = info.totalCount ? String(info.runningCount) + ' / ' + String(info.totalCount) : '0';
 		this.pidsValue.textContent = info.pids.length ? info.pids.join(', ') : '—';
@@ -390,7 +390,7 @@ return view.extend({
 	render: function(data) {
 		var self = this;
 
-		this.statusBadge = E('span', { 'class': 'z2-badge z2-stopped' }, tr('Loading...', 'Загрузка...'));
+		this.statusBadge = E('span', { 'class': 'z1-badge z1-stopped' }, tr('Loading...', 'Загрузка...'));
 		this.autorunValue = E('span', '—');
 		this.instancesValue = E('span', '—');
 		this.pidsValue = E('span', '—');
@@ -398,17 +398,17 @@ return view.extend({
 		this.profileCountValue = E('span', '—');
 
 		this.commandArea = E('textarea', {
-			'class': 'cbi-input-textarea z2-textarea z2-compact',
+			'class': 'cbi-input-textarea z1-textarea z1-compact',
 			'readonly': 'readonly',
 			'wrap': 'off'
 		});
 		this.rulesArea = E('textarea', {
-			'class': 'cbi-input-textarea z2-textarea',
+			'class': 'cbi-input-textarea z1-textarea',
 			'readonly': 'readonly',
 			'wrap': 'off'
 		});
 		this.configArea = E('textarea', {
-			'class': 'cbi-input-textarea z2-textarea',
+			'class': 'cbi-input-textarea z1-textarea',
 			'readonly': 'readonly',
 			'wrap': 'off'
 		});
@@ -442,15 +442,15 @@ return view.extend({
 			return self.updateStatus();
 		}, 5);
 
-		var page = E('div', { 'class': 'z2-page' }, [
+		var page = E('div', { 'class': 'z1-page' }, [
 			E('div', { 'class': 'cbi-section' }, [
 				E('div', { 'class': 'cbi-section-node' }, [
-					E('div', { 'class': 'z2-status-strip' }, [
+					E('div', { 'class': 'z1-status-strip' }, [
 						E('div', {}, [
-							E('h2', { 'style': 'margin:0 0 6px 0;' }, 'Zapret2'),
-							E('div', { 'class': 'z2-muted' }, tr(
-								'Minimal panel for a manually installed zapret2 on Flint 2.',
-								'Мини-панель для вручную установленного zapret2 на Flint 2.'
+							E('h2', { 'style': 'margin:0 0 6px 0;' }, 'Zapret'),
+							E('div', { 'class': 'z1-muted' }, tr(
+								'Minimal panel for a manually installed zapret on OpenWrt.',
+								'Мини-панель для вручную установленного zapret на OpenWrt.'
 							))
 						]),
 						this.statusBadge
@@ -458,51 +458,51 @@ return view.extend({
 				])
 			]),
 
-			E('div', { 'class': 'z2-grid' }, [
+			E('div', { 'class': 'z1-grid' }, [
 				makeMetaCard(tr('Autorun', 'Автозапуск'), this.autorunValue),
 				makeMetaCard(tr('Instances', 'Инстансы'), this.instancesValue),
 				makeMetaCard('PID', this.pidsValue),
-				makeMetaCard(tr('nfqws2 version', 'Версия nfqws2'), this.versionValue),
+				makeMetaCard(tr('nfqws version', 'Версия nfqws'), this.versionValue),
 				makeMetaCard(tr('Profiles in command', 'Профили в команде'), this.profileCountValue)
 			]),
 
 			E('div', { 'class': 'cbi-section' }, [
-				E('div', { 'class': 'z2-section-header' }, [
-					E('div', { 'class': 'z2-section-title' }, tr('Service control', 'Управление сервисом')),
-					E('div', { 'class': 'z2-section-tools' }, [ this.btnRefresh ])
+				E('div', { 'class': 'z1-section-header' }, [
+					E('div', { 'class': 'z1-section-title' }, tr('Service control', 'Управление сервисом')),
+					E('div', { 'class': 'z1-section-tools' }, [ this.btnRefresh ])
 				]),
-				E('div', { 'class': 'cbi-section-node z2-actions' }, [
+				E('div', { 'class': 'cbi-section-node z1-actions' }, [
 					this.btnEnable,
 					this.btnDisable,
 					this.btnStart,
 					this.btnRestart,
 					this.btnStop
 				]),
-				E('div', { 'class': 'z2-note' }, tr(
+				E('div', { 'class': 'z1-note' }, tr(
 					'The page refreshes automatically every 5 seconds.',
 					'Страница обновляется автоматически раз в 5 секунд.'
 				))
 			]),
 
 			makeTextSection(
-				tr('Active nfqws2 command', 'Активная команда nfqws2'),
+				tr('Active nfqws command', 'Активная команда nfqws'),
 				tr('Current live command line of the running process.', 'Текущая живая командная строка процесса.'),
 				this.commandArea,
-				tr('nfqws2 command line', 'командная строка nfqws2'),
+				tr('nfqws command line', 'командная строка nfqws'),
 				this
 			),
 			makeTextSection(
 				tr('Current queue rules', 'Текущие queue rules'),
-				tr('Output of /etc/init.d/zapret2 list_table.', 'Вывод /etc/init.d/zapret2 list_table.'),
+				tr('Output of /etc/init.d/zapret list_table.', 'Вывод /etc/init.d/zapret list_table.'),
 				this.rulesArea,
 				tr('queue rules', 'queue rules'),
 				this
 			),
 			makeTextSection(
-				tr('Current /opt/zapret2/config', 'Текущий /opt/zapret2/config'),
-				tr('Primary runtime configuration of zapret2 on the router.', 'Основной runtime-конфиг zapret2 на роутере.'),
+				tr('Current /opt/zapret/config', 'Текущий /opt/zapret/config'),
+				tr('Primary runtime configuration of zapret on the router.', 'Основной runtime-конфиг zapret на роутере.'),
 				this.configArea,
-				tr('zapret2 config', 'config zapret2'),
+				tr('zapret config', 'config zapret'),
 				this
 			)
 		]);

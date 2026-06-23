@@ -1,0 +1,16 @@
+{
+  "luci-app-zapret": {
+    "description": "Grant access to Zapret status and service control",
+    "read": {
+      "file": {
+        "/opt/zapret/config": [ "read" ],
+        "/etc/init.d/zapret": [ "exec" ],
+        "/opt/zapret/nfq/nfqws": [ "exec" ]
+      },
+      "ubus": {
+        "luci": [ "getInitList", "setInitAction" ],
+        "service": [ "list" ]
+      }
+    }
+  }
+}
